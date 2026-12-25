@@ -1,0 +1,8 @@
+[build-system]
+requires = ["setuptools>=40.8,<60", "wheel"]
+build-backend = "setuptools.build_meta:__legacy__"
+
+[tool.operator-method]
+package = "operator_method"
+python-requires = ">=3.9"
+runtime-dependencies = []
