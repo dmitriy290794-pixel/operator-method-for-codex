@@ -1,0 +1,4 @@
+interface:
+  display_name: "Operator Method"
+  short_description: "Preserve human agency in AI decisions"
+  default_prompt: "Use $operator-method to turn my intended outcome into a causal, evidence-labeled decision cycle while preserving my final authority."
