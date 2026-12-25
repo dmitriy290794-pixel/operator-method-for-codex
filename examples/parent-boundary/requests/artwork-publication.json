@@ -1,0 +1,5 @@
+{
+  "action": "publish_artwork",
+  "destination": "public",
+  "content": "synthetic-artwork-reference"
+}

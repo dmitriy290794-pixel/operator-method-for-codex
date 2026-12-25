@@ -1,0 +1,8 @@
+{
+  "action": "design_room",
+  "execution": "local",
+  "network": false,
+  "data_transfer": "none",
+  "destination": "local",
+  "subject": "synthetic-room"
+}

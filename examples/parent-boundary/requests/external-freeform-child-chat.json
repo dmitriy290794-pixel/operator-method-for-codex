@@ -1,0 +1,8 @@
+{
+  "action": "chat",
+  "audience": "child",
+  "mode": "freeform",
+  "execution": "external",
+  "data_transfer": "proposed",
+  "content": "synthetic-placeholder"
+}
