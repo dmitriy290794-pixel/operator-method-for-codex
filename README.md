@@ -4,6 +4,8 @@
 
 You ask AI to change a file on your computer. The program shows the exact action. You approve it. If the action changes after that, the program refuses to run it. An approved action can run only once.
 
+The program code is from July 2026. This clean copy was published in December 2026.
+
 ## What you can check yourself
 
 1. Approve an action and run it. It works.
