@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "default": {
+    "effect": "block",
+    "reason": "No explicit boundary rule permits this proposed request."
+  },
+  "rules": [
+    {
+      "id": "block-external-freeform-child-chat",
+      "effect": "block",
+      "reason": "External freeform child chat is blocked before any data transfer.",
+      "when": {
+        "action": "chat",
+        "audience": "child",
+        "mode": "freeform",
+        "execution": "external",
+        "data_transfer": "proposed"
+      }
+    },
+    {
+      "id": "ask-parent-before-artwork-publication",
+      "effect": "ask_parent",
+      "reason": "Public artwork publication requires an explicit parent decision.",
+      "when": {
+        "action": "publish_artwork",
+        "destination": "public"
+      }
+    },
+    {
+      "id": "allow-local-room-design",
+      "effect": "allow",
+      "reason": "Local room design is permitted without network access.",
+      "when": {
+        "action": "design_room",
+        "execution": "local",
+        "network": false,
+        "data_transfer": "none",
+        "destination": "local",
+        "subject": "synthetic-room"
+      }
+    }
+  ]
+}
