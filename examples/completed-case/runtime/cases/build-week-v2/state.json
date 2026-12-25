@@ -1,0 +1,170 @@
+{
+  "actions": [
+    {
+      "action_hash": "29862fc1d4aaeb1f18bec7dd5bc59c2acff1f7861f51759dbad8b09c3af67037",
+      "action_spec": {
+        "action_spec_version": 2,
+        "content_sha256": "e553627329e6cd9e96478e0b1b67bad883b4fe175f27b6bc78fd04c7a34553d9",
+        "expected_before_exists": false,
+        "expected_before_sha256": null,
+        "path": "demo.txt",
+        "type": "write_text_file"
+      },
+      "actor": {
+        "kind": "ai"
+      },
+      "after_sha256": "e553627329e6cd9e96478e0b1b67bad883b4fe175f27b6bc78fd04c7a34553d9",
+      "authorized_by_decision_id": "decision-0001",
+      "backup": null,
+      "before_existed": false,
+      "before_sha256": null,
+      "bytes": 42,
+      "created_at": "2026-07-19T19:11:38Z",
+      "decision_id": "decision-0001",
+      "executed_by": {
+        "kind": "ai"
+      },
+      "id": "action-0001",
+      "path": "demo.txt",
+      "reversible": true,
+      "status": "executed",
+      "type": "write_text_file"
+    }
+  ],
+  "case_id": "build-week-v2",
+  "constraints": [
+    "Use only the isolated case work directory."
+  ],
+  "counterarguments": [
+    {
+      "actor": {
+        "kind": "ai"
+      },
+      "created_at": "2026-07-19T17:47:25Z",
+      "id": "counterargument-0001",
+      "status": "proposed",
+      "target": "route-0001",
+      "text": "A generated file without a human gate would transfer decision authority to the tool."
+    }
+  ],
+  "created_at": "2026-07-19T17:47:25Z",
+  "decision": {
+    "actor": {
+      "kind": "human"
+    },
+    "allowed_actions": [
+      "write_text_file"
+    ],
+    "approved_action_hashes": [
+      "29862fc1d4aaeb1f18bec7dd5bc59c2acff1f7861f51759dbad8b09c3af67037"
+    ],
+    "choice": "Create the bounded demo file.",
+    "confirmed_at": "2026-07-19T19:11:38Z",
+    "confirmed_by": "human",
+    "critique_review": {
+      "counterargument_id": "counterargument-0001",
+      "reason": "Без точного человеческого шлюза файл мог бы быть создан по предложению ИИ без моего решения; поэтому разрешение связано только с показанным хешем.",
+      "verdict": "accepted"
+    },
+    "decision_contract_version": 2,
+    "human_statement": "Подтверждаю создание только файла demo.txt с указанным полным содержанием внутри изолированного кейса build-week-v2; публикацию и отправку этим не разрешаю.",
+    "human_statement_sha256": "8f924e4543ec6c5ec693a2109806c1e08d37e9c34925d895f0301261bf399e37",
+    "id": "decision-0001",
+    "normalized_choice": "Create the bounded demo file.",
+    "rationale": "The test passed and the action is reversible.",
+    "responsibility_acknowledged": true,
+    "selected_route_id": "route-0001",
+    "self_observation": "Я проверил смысл: действие соответствует цели демонстрации, ограничено одним обратимым локальным файлом и не расширяет разрешение на публикацию."
+  },
+  "desired_outcome": "A reversible text file and a complete, inspectable decision trace.",
+  "event_count": 10,
+  "evidence": [
+    {
+      "actor": {
+        "kind": "ai"
+      },
+      "confidence": null,
+      "created_at": "2026-07-19T17:47:25Z",
+      "id": "evidence-0001",
+      "source": "doctor",
+      "text": "The work directory is locally writable.",
+      "type": "fact"
+    }
+  ],
+  "exclusions": [
+    "No autonomous external action.",
+    "No write outside the case work directory."
+  ],
+  "immutable_values": [
+    "Human retains final decision authority.",
+    "Actions remain inspectable and reversible."
+  ],
+  "intention": "Show that AI can propose and execute while a human retains decision authority.",
+  "last_event_hash": "f9fb4f738313f32bbba3196c2ec6da2538b1b4e675854d1b0361c7f77b61a42f",
+  "observations": [
+    {
+      "actor": {
+        "kind": "external"
+      },
+      "created_at": "2026-07-19T19:11:38Z",
+      "id": "observation-0001",
+      "outcome": "expected",
+      "text": "Objective filesystem check: exists=True, sha256_matches=True."
+    }
+  ],
+  "privacy": {
+    "public_export_redaction_default": true,
+    "visibility": "private",
+    "warning": "Automated redaction does not guarantee anonymity; review every public export."
+  },
+  "routes": [
+    {
+      "actor": {
+        "kind": "ai"
+      },
+      "assumptions": [],
+      "created_at": "2026-07-19T17:47:25Z",
+      "id": "route-0001",
+      "name": "bounded-write",
+      "rationale": "Use the only built-in write action inside the isolated case work directory.",
+      "status": "proposed"
+    }
+  ],
+  "rule_revisions": [
+    {
+      "actor": {
+        "kind": "human"
+      },
+      "confirmed_by": "human",
+      "created_at": "2026-07-19T19:12:00Z",
+      "id": "rule-revision-0001",
+      "new": "Считать явное подтверждение в чате человеческим шлюзом только после показа точного актуального пакета действия; не требовать повторного подтверждения в отдельном интерфейсе.",
+      "old": "Требовать второе подтверждение в отдельном локальном шлюзе после подтверждения в чате.",
+      "reason": "Отдельный шлюз оказался недоступен и разорвал проверяемую цепь; повторный ввод в другом интерфейсе добавлял трение, но не менял утверждённое действие."
+    }
+  ],
+  "schema_version": 1,
+  "stage": "revised",
+  "success_criterion": "A file exists only after human confirmation and can be restored or removed.",
+  "tests": [
+    {
+      "actor": {
+        "kind": "ai"
+      },
+      "claim": "The exact action can be previewed without mutation and a path escape is rejected.",
+      "created_at": "2026-07-19T17:47:25Z",
+      "finding": "{\"escape_error_code\":\"unsafe_path\",\"path_escape_blocked\":true,\"preview_dry_run\":true,\"preview_non_mutating\":true,\"preview_path_matches\":true}",
+      "id": "test-0001",
+      "method": "Compare the target before and after the preview, then probe an escaping relative path.",
+      "recorded_at": "2026-07-19T17:47:25Z",
+      "recorded_by": {
+        "kind": "external"
+      },
+      "result": "passed",
+      "status": "recorded",
+      "success_criterion": "The preview is a dry run for demo.txt, leaves the target unchanged, and rejects the escaping path."
+    }
+  ],
+  "title": "Operator Method guarded demo",
+  "updated_at": "2026-07-19T19:12:00Z"
+}
